@@ -28,14 +28,20 @@ abstract class CustomerpulseFlutterPlatform extends PlatformInterface {
   Future<bool> showSurveyPage(BuildContext context,
       {required String appId,
       required String linkOrToken,
-      Map<String, String>? options}) {
+      Map<String, String>? options,
+      VoidCallback? onCompleted,
+      VoidCallback? onError,
+      VoidCallback? onDismissed}) {
     throw UnimplementedError('platformSurveyPage() has not been implemented.');
   }
 
   Future<bool> showSurveyBottomSheet(BuildContext context,
       {required String appId,
       required String linkOrToken,
-      Map<String, String>? options}) {
+      Map<String, String>? options,
+      VoidCallback? onCompleted,
+      VoidCallback? onError,
+      VoidCallback? onDismissed}) {
     throw UnimplementedError(
         'platformSurveyBottomSheet() has not been implemented.');
   }
