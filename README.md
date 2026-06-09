@@ -15,7 +15,7 @@ This repository provides the **CustomerPulse Flutter Plugin** for integrating UA
 
    ```yaml
    dependencies:
-     customer_pulse_flutter: ^latest_version
+     customerpulse_flutter: ^1.2.0
    ```
    or use github link:
    ```yaml
@@ -34,7 +34,7 @@ This repository provides the **CustomerPulse Flutter Plugin** for integrating UA
 ### 1. Import the Plugin
 
 ```dart
-import 'package:customer_pulse_flutter/customer_pulse_flutter.dart';
+import 'package:customerpulse_flutter/customerpulse_flutter.dart';
 ```
 
 ### 2. Full page survey
@@ -80,6 +80,46 @@ CustomerPulseFlutter().showSurveyPage(
   options: {'lang': 'en'}
 );
 ```
+
+### Survey events
+
+Both `showSurveyPage` and `showSurveyBottomSheet` accept three optional
+lifecycle callbacks so the host app can react to the survey. They are fully
+backward compatible — omitting them behaves exactly as before.
+
+```dart
+CustomerPulseFlutter().showSurveyPage(
+  context,
+  appId: 'com.kalvad.example',
+  linkOrToken: 'F/AH/',
+  onCompleted: () => debugPrint('Survey completed'),
+  onError: () => debugPrint('Survey error'),
+  onDismissed: () => debugPrint('Survey dismissed'),
+);
+```
+
+| Callback      | Type           | Fires when                                                                                       |
+|---------------|----------------|--------------------------------------------------------------------------------------------------|
+| `onCompleted` | `VoidCallback?`| The survey is submitted successfully. Fires once, then the survey closes.                        |
+| `onError`     | `VoidCallback?`| The survey reports an error. The survey stays open (matches the native SDKs).                    |
+| `onDismissed` | `VoidCallback?`| The survey is closed without completing (drag-down, back/AppBar, barrier tap, or in-survey close).|
+
+`onDismissed` fires **exactly once** and never after `onCompleted`.
+
+#### Event mapping
+
+The web survey emits string events through the `Android` JavaScript handler.
+They map onto the callbacks as follows:
+
+| Web event              | Callback      | Closes the survey? |
+|------------------------|---------------|--------------------|
+| `so-widget-completed`  | `onCompleted` | Yes                |
+| `so-widget-error`      | `onError`     | No                 |
+| `so-widget-closed`     | `onDismissed` | Yes                |
+| `open`                 | —             | No (no-op)         |
+
+A user-driven dismiss (drag-down, back button, AppBar close, or barrier tap)
+that does not emit `so-widget-completed` also fires `onDismissed` once.
 
 ## Contributions
 

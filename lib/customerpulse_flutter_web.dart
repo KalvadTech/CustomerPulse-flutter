@@ -15,6 +15,4 @@ class CustomerpulseFlutterWeb extends CustomerpulseFlutterPlatform {
   static void registerWith(Registrar registrar) {
     CustomerpulseFlutterPlatform.instance = CustomerpulseFlutterWeb();
   }
-
-
 }

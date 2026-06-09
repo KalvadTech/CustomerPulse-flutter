@@ -9,7 +9,8 @@ abstract class CustomerpulseFlutterPlatform extends PlatformInterface {
 
   static final Object _token = Object();
 
-  static CustomerpulseFlutterPlatform _instance = MethodChannelCustomerpulseFlutter();
+  static CustomerpulseFlutterPlatform _instance =
+      MethodChannelCustomerpulseFlutter();
 
   /// The default instance of [CustomerpulseFlutterPlatform] to use.
   ///
@@ -24,14 +25,24 @@ abstract class CustomerpulseFlutterPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-
   Future<bool> showSurveyPage(BuildContext context,
-      {required String appId, required String linkOrToken, Map<String, String>? options}) {
+      {required String appId,
+      required String linkOrToken,
+      Map<String, String>? options,
+      VoidCallback? onCompleted,
+      VoidCallback? onError,
+      VoidCallback? onDismissed}) {
     throw UnimplementedError('platformSurveyPage() has not been implemented.');
   }
 
   Future<bool> showSurveyBottomSheet(BuildContext context,
-      {required String appId, required String linkOrToken, Map<String, String>? options}) {
-    throw UnimplementedError('platformSurveyBottomSheet() has not been implemented.');
+      {required String appId,
+      required String linkOrToken,
+      Map<String, String>? options,
+      VoidCallback? onCompleted,
+      VoidCallback? onError,
+      VoidCallback? onDismissed}) {
+    throw UnimplementedError(
+        'platformSurveyBottomSheet() has not been implemented.');
   }
 }
