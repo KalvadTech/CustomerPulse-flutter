@@ -15,7 +15,7 @@ This repository provides the **CustomerPulse Flutter Plugin** for integrating UA
 
    ```yaml
    dependencies:
-     customer_pulse_flutter: ^latest_version
+     customerpulse_flutter: ^1.1.0
    ```
    or use github link:
    ```yaml
@@ -34,7 +34,7 @@ This repository provides the **CustomerPulse Flutter Plugin** for integrating UA
 ### 1. Import the Plugin
 
 ```dart
-import 'package:customer_pulse_flutter/customer_pulse_flutter.dart';
+import 'package:customerpulse_flutter/customerpulse_flutter.dart';
 ```
 
 ### 2. Full page survey
