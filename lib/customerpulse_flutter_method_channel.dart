@@ -11,7 +11,6 @@ class MethodChannelCustomerpulseFlutter extends CustomerpulseFlutterPlatform {
   final methodChannel = const MethodChannel('customerpulse_flutter');
   static const _baseUrl = 'https://survey.customerpulse.gov.ae/v2/';
 
-
   @override
   Future<bool> showSurveyPage(
     BuildContext context, {

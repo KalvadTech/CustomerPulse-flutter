@@ -47,10 +47,12 @@ class HomePage extends StatelessWidget {
   }
 
   void _showSurveyPage(BuildContext context) {
-    CustomerPulseFlutter().showSurveyPage(context, appId: 'com.kalvad.example', linkOrToken: 'F/AH/');
+    CustomerPulseFlutter().showSurveyPage(context,
+        appId: 'com.kalvad.example', linkOrToken: 'F/AH/');
   }
 
   void _showSurveyBottomSheet(BuildContext context) {
-    CustomerPulseFlutter().showSurveyBottomSheet(context, appId: 'com.kalvad.example', linkOrToken: 'F/AH/');
+    CustomerPulseFlutter().showSurveyBottomSheet(context,
+        appId: 'com.kalvad.example', linkOrToken: 'F/AH/');
   }
 }
