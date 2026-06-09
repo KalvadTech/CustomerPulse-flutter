@@ -11,7 +11,10 @@ class MockCustomerpulseFlutterPlatform
   Future<bool> showSurveyBottomSheet(BuildContext context,
       {required String appId,
       required String linkOrToken,
-      Map<String, String>? options}) {
+      Map<String, String>? options,
+      VoidCallback? onCompleted,
+      VoidCallback? onError,
+      VoidCallback? onDismissed}) {
     return Future.value(true);
   }
 
@@ -19,7 +22,10 @@ class MockCustomerpulseFlutterPlatform
   Future<bool> showSurveyPage(BuildContext context,
       {required String appId,
       required String linkOrToken,
-      Map<String, String>? options}) {
+      Map<String, String>? options,
+      VoidCallback? onCompleted,
+      VoidCallback? onError,
+      VoidCallback? onDismissed}) {
     return Future.value(true);
   }
 }

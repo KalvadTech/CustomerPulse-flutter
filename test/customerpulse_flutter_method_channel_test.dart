@@ -20,4 +20,8 @@ void main() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, null);
   });
+
+  test('method channel name is customerpulse_flutter', () {
+    expect(channel.name, 'customerpulse_flutter');
+  });
 }
