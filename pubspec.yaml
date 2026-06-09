@@ -1,6 +1,6 @@
 name: customerpulse_flutter  # Package name
 description: A Flutter plugin to integrate UAE customer pulse functionality.
-version: 1.1.0  # Use semantic versioning
+version: 1.2.0  # Use semantic versioning
 
 homepage: https://github.com/KalvadTech/CustomerPulse-flutter
 repository: https://github.com/KalvadTech/CustomerPulse-flutter

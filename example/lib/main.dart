@@ -47,12 +47,33 @@ class HomePage extends StatelessWidget {
   }
 
   void _showSurveyPage(BuildContext context) {
-    CustomerPulseFlutter().showSurveyPage(context,
-        appId: 'com.kalvad.example', linkOrToken: 'F/AH/');
+    final messenger = ScaffoldMessenger.of(context);
+    CustomerPulseFlutter().showSurveyPage(
+      context,
+      appId: 'com.kalvad.example',
+      linkOrToken: 'F/AH/',
+      onCompleted: () => _report(messenger, 'Survey completed'),
+      onError: () => _report(messenger, 'Survey error'),
+      onDismissed: () => _report(messenger, 'Survey dismissed'),
+    );
   }
 
   void _showSurveyBottomSheet(BuildContext context) {
-    CustomerPulseFlutter().showSurveyBottomSheet(context,
-        appId: 'com.kalvad.example', linkOrToken: 'F/AH/');
+    final messenger = ScaffoldMessenger.of(context);
+    CustomerPulseFlutter().showSurveyBottomSheet(
+      context,
+      appId: 'com.kalvad.example',
+      linkOrToken: 'F/AH/',
+      onCompleted: () => _report(messenger, 'Survey completed'),
+      onError: () => _report(messenger, 'Survey error'),
+      onDismissed: () => _report(messenger, 'Survey dismissed'),
+    );
+  }
+
+  void _report(ScaffoldMessengerState messenger, String message) {
+    debugPrint('CustomerPulse event: $message');
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 }

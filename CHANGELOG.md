@@ -5,6 +5,21 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.0
+
+### Added
+
+- Survey lifecycle event callbacks at parity with the native SDKs. Both
+  `showSurveyPage` and `showSurveyBottomSheet` now accept optional
+  `onCompleted`, `onError`, and `onDismissed` callbacks.
+  - `onCompleted` fires once on `so-widget-completed` (then the survey closes).
+  - `onError` fires on `so-widget-error` and does not tear down the survey.
+  - `onDismissed` fires exactly once when the survey is closed without
+    completing (in-survey `so-widget-closed`, drag-down, back/AppBar, or
+    barrier tap) and never after `onCompleted`.
+  - All callbacks are optional and backward compatible; existing call sites
+    compile and behave unchanged, and the methods still return `Future<bool>`.
+
 ## 1.1.0
 
 ### Changed
